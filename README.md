@@ -23,13 +23,14 @@ Otázky jsou v `questions-default.js`:
 - Tip čísla: `{ "text": "…", "type": "number", "answer": 148, "unit": "metrů", "note": "…", "image": { … } }` (u jednotky `rok` se číslo píše bez mezery)
 - Číslo ve vysvětlení vždy přirovnej k něčemu, co děti znají (patro domu, školní rok, rychlost auta).
 - Obrázek: `{ "src": "images/….jpg", "alt": "popisek", "credit": "autor, licence" }`. Ukáže se po odhalení odpovědi spolu s vysvětlením.
+- Obrázek přímo u otázky: stejný zápis pod klíčem `questionImage`. Popisek se hráčům nezobrazí, ale nesmí prozradit odpověď.
 
 Aplikace vždy bere aktuální otázky z webu. Když téma upravíš ve **Správě otázek**, platí úprava jen v daném zařízení a má přednost před webem, dokud u tématu nezmáčkneš **Výchozí**. Přenos mezi zařízeními řeší Export a Import.
 
 Správa otázek je chráněná stejným heslem jako Tour de Kunka. Je to jen ochrana před náhodným otevřením, otázky i odpovědi jsou ve veřejném repozitáři čitelné.
 
 ## Fotky
-Zmenšené snímky z Wikimedia Commons. Web je veřejný, proto přidávej jen fotky s volnou licencí a uveď autora.
+Zmenšené snímky z Wikimedia Commons a jedna vlastní kresba. Web je veřejný, proto přidávej jen fotky s volnou licencí a uveď autora.
 
 | Soubor | Autor | Licence | Zdroj |
 |---|---|---|---|
@@ -52,6 +53,17 @@ Zmenšené snímky z Wikimedia Commons. Web je veřejný, proto přidávej jen f
 | `kukacka.jpg` | Sonja.Braue | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Junger_Kuckuck_und_Teichrohrs%C3%A4nger.jpg) |
 | `jeleni-zima.jpg` | Giles Laurent | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:051_Red_deer_during_mating_season_in_Riederalp_Photo_by_Giles_Laurent.jpg) |
 | `paroh.jpg` | Stagiairemarketingsaintecroix | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_cerfs.jpg) |
+| `znacka-rokytnice.jpg` | ŠJů Derivative work MagentaGreen | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:N%C4%9Bm%C3%A1_zna%C4%8Dka_Rokytnice_(retouched).jpg) |
+| `bernardyn.jpg` | Benduiker | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OllieSilke.jpg) |
+| `tycove-znaceni.jpg` | ŠJů | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stezka_Labsk%C3%A1_bouda_-_Sn%C4%9B%C5%BEn%C3%A9_j%C3%A1my.jpg) |
+| `zachranarsky-clun.jpg` | René Kieselmann rmk | CC BY-SA 2.0 de | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Akia_gesichert.jpg) |
+| `kaple-snezka.jpg` | Piotrekok 1602 | CC BY-SA 3.0 pl | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kaplica_p.w._%C5%9Bw._Wawrzy%C5%84ca_na_%C5%9Anie%C5%BCce.jpg) |
+| `lucni-bouda.jpg` | Stanislav Dusík | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Krkono%C5%A1e,_Lu%C4%8Dn%C3%AD_bouda.jpg) |
+| `nosic.jpg` | Eva pet | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tatransk%C3%BD_vysokohorsk%C3%BD_nosi%C4%8D.jpg) |
+| `znacka-hrnecek.png` | Kamil Vladislav Muttich (výřez, upraveno) | volné dílo | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muttichovky_1923.jpg) |
+| `znacky-otazka.png` | Kamil Vladislav Muttich (výřez, upraveno) | volné dílo | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muttichovky_1923.jpg) |
+| `znacky-tabulka.jpg` | Kamil Vladislav Muttich (výřez, upraveno) | volné dílo | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muttichovky_1923.jpg) |
+| `snezka-eiffelovky.svg` | vlastní kresba | | |
 
 ## Nasazení
 GitHub Pages z větve `main`, složka `/ (root)`. Při každém nasazení zvyš hodnotu `?v=…` v `index.html`, aby si telefon stáhl čerstvé soubory.

@@ -244,6 +244,7 @@ function normalizeQuestion(raw) {
     answer: isNumber ? parseNumber(raw.answer) : null,
     unit: isNumber ? String(raw.unit || '').trim() : '',
     note: String(raw.note || '').trim(),
+    questionImage: normalizeImage(raw.questionImage),
     image: normalizeImage(raw.image),
   };
 }
@@ -897,6 +898,7 @@ function renderAnswerPhase(game) {
     <section class="stack">
       <article class="question-card ${questionSizeClass(question.text)} ${isBonus ? 'bonus' : ''}" data-label="${isBonus ? 'Tipni číslo' : escapeHtml(currentSection(game).name)}">
         <p>${multiline(question.text)}</p>
+        ${question.questionImage ? imageHtml(question.questionImage, 'question-photo') : ''}
       </article>
       ${isBonus ? bonusHintHtml(game, question) : `<ol class="option-list">${optionListHtml(question)}</ol>`}
       <h2 class="section-title">Odpovědi <span class="muted" data-role="answer-count">${answeredCount(game)}/${game.players.length}</span></h2>
@@ -987,6 +989,14 @@ function numberResultRowsHtml(game, question) {
   }).join('');
 }
 
+function questionRecapHtml({ text, questionImage }) {
+  return `<details class="question-recap">
+        <summary>Znění otázky</summary>
+        <p>${multiline(text)}</p>
+        ${questionImage ? imageHtml(questionImage, 'question-photo') : ''}
+      </details>`;
+}
+
 function choiceRevealHtml(game, question) {
   return `
       <div class="reveal">
@@ -994,10 +1004,7 @@ function choiceRevealHtml(game, question) {
         <span class="reveal-value">${optionLetter(question.correct)}</span>
         <span class="reveal-text">${escapeHtml(question.options[question.correct])}</span>
       </div>
-      <details class="question-recap">
-        <summary>Znění otázky</summary>
-        <p>${multiline(question.text)}</p>
-      </details>
+      ${questionRecapHtml(question)}
       <ol class="option-list">${optionListHtml(question, { revealed: true, votes: votesPerOption(game) })}</ol>`;
 }
 
@@ -1008,15 +1015,12 @@ function numberRevealHtml(question) {
         <span class="reveal-value is-number">${formatAnswerNumber(question, question.answer)}</span>
         ${question.unit ? `<span class="reveal-text">${escapeHtml(question.unit)}</span>` : ''}
       </div>
-      <details class="question-recap">
-        <summary>Znění otázky</summary>
-        <p>${multiline(question.text)}</p>
-      </details>`;
+      ${questionRecapHtml(question)}`;
 }
 
-function imageHtml({ src, alt, credit }) {
+function imageHtml({ src, alt, credit }, className) {
   return `
-      <figure class="answer-photo">
+      <figure class="photo ${className}">
         <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">
         <figcaption>${escapeHtml(alt)}${credit ? `<small>Foto: ${escapeHtml(credit)}</small>` : ''}</figcaption>
       </figure>`;
@@ -1027,7 +1031,7 @@ function explanationHtml({ note, image }) {
   return `
       <article class="note-card">
         <span class="note-label">Zajímavost</span>
-        ${image ? imageHtml(image) : ''}
+        ${image ? imageHtml(image, 'answer-photo') : ''}
         ${note ? `<p>${multiline(note)}</p>` : ''}
       </article>`;
 }
@@ -1159,6 +1163,7 @@ function updateGame(mutate) {
 
 function saveQuestionForm(form) {
   const data = new FormData(form);
+  const original = questionStore.find(form.dataset.section, form.dataset.id);
   const question = normalizeQuestion({
     id: form.dataset.id,
     text: data.get('text'),
@@ -1168,7 +1173,8 @@ function saveQuestionForm(form) {
     answer: data.get('answer'),
     unit: data.get('unit'),
     note: data.get('note'),
-    image: questionStore.find(form.dataset.section, form.dataset.id)?.image,
+    questionImage: original?.questionImage,
+    image: original?.image,
   });
   if (!isCompleteQuestion(question)) {
     return showToast(isNumberQuestion(question) ? 'Vyplň otázku i správné číslo' : 'Vyplň otázku i všechny tři možnosti');
@@ -1206,7 +1212,8 @@ async function importQuestions(input) {
 }
 
 function preloadImages(questions) {
-  questions.filter((question) => question.image).forEach(({ image }) => { new Image().src = image.src; });
+  questions.flatMap(({ questionImage, image }) => [questionImage, image]).filter(Boolean)
+    .forEach(({ src }) => { new Image().src = src; });
 }
 
 function startGame() {

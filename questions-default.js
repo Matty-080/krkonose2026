@@ -275,7 +275,120 @@ window.DEFAULT_SECTIONS = [
     "id": "hory",
     "name": "Hory a boudy",
     "description": "Vrcholy, horské boudy a Horská služba.",
-    "questions": []
+    "questions": [
+      {
+        "text": "Na rozcestí v Krkonoších uvidíš tuhle značku. Kam ukazuje?",
+        "questionImage": {
+          "src": "images/znacka-hrnecek.png",
+          "alt": "Červená značka",
+          "credit": "Kamil Vladislav Muttich, volné dílo"
+        },
+        "options": [
+          "Ke studánce",
+          "K Hrnčířským boudám",
+          "Do čajovny"
+        ],
+        "correct": 1,
+        "note": "Je to hrneček a hrnčíř je člověk, který vyrábí hrnce a hrnky. Takovým značkám se říká němé, protože na nich není žádný nápis. Směr ukazuje šipka na spodním okraji.",
+        "image": {
+          "src": "images/znacka-rokytnice.jpg",
+          "alt": "Skutečná němá značka. R znamená Rokytnice, šipka dole ukazuje směr",
+          "credit": "ŠJů Derivative work MagentaGreen, CC BY-SA 3.0"
+        }
+      },
+      {
+        "text": "Proč mají tyhle značky místo nápisů jednoduché tvary?",
+        "questionImage": {
+          "src": "images/znacky-otazka.png",
+          "alt": "Tři červené značky",
+          "credit": "Kamil Vladislav Muttich, volné dílo"
+        },
+        "options": [
+          "Malovaly je děti ze školy",
+          "Malíř neuměl psát",
+          "Poznáš je i ve vánici a pod námrazou"
+        ],
+        "correct": 2,
+        "note": "Nápis by v zimě zakryl sníh a led, ale velký červený tvar poznáš i tak. Navíc v horách žili Češi a Němci a hádali se, v jaké řeči mají nápisy být. Obrázku rozumí každý! Značky vymyslel malíř a lyžař Muttich asi před sto lety.",
+        "image": {
+          "src": "images/znacky-tabulka.jpg",
+          "alt": "Původní tabulka značek z roku 1923. Najdeš na ní lišku, hrneček i Sněžku?",
+          "credit": "Kamil Vladislav Muttich, volné dílo"
+        }
+      },
+      {
+        "text": "Kdo je ve znaku Luční boudy?",
+        "options": [
+          "Bernardýn Bohouš",
+          "Kocour Mikeš",
+          "Medvěd Míša"
+        ],
+        "correct": 0,
+        "note": "Bohouš je opravdový pes z Luční boudy a stal se jejím symbolem. Bernardýni kdysi v Alpách pomáhali hledat lidi ztracené ve sněhu. Velký bernardýn může vážit i 80 kilo, to je jako dospělý táta!",
+        "image": {
+          "src": "images/bernardyn.jpg",
+          "alt": "Bernardýni na sněhu, Bohouš je stejné plemeno",
+          "credit": "Benduiker, CC BY-SA 3.0"
+        }
+      },
+      {
+        "text": "Co na hřebenech pomáhá, aby ses v mlze nebo ve vánici neztratil?",
+        "options": [
+          "Pouliční lampy",
+          "Vysoké tyče podél cest",
+          "Natažený provaz"
+        ],
+        "correct": 1,
+        "note": "Jdeš prostě od tyče k tyči. Lidé si tak v Krkonoších pomáhají už aspoň 300 let, tehdy ještě nebyly vlaky ani žárovky. Mlha tu bývá až 150 dní v roce, to je jako od začátku školního roku až do konce ledna.",
+        "image": {
+          "src": "images/tycove-znaceni.jpg",
+          "alt": "Tyče podél cesty od Labské boudy ke Sněžným jámám",
+          "credit": "ŠJů, CC BY-SA 3.0"
+        }
+      },
+      {
+        "text": "Na čem Horská služba dřív svážela zraněné lyžaře z kopce?",
+        "options": [
+          "Ve vaně",
+          "Na kole",
+          "Na člunu"
+        ],
+        "correct": 2,
+        "note": "Opravdu! Záchranářský člun klouže po sněhu jako loďka po vodě. Zraněný v něm leží zabalený v dekách a záchranáři jedou na lyžích a člun drží. Později ho v Krkonoších nahradily kanadské saně.",
+        "image": {
+          "src": "images/zachranarsky-clun.jpg",
+          "alt": "Záchranářský člun na sjezdovce v Německu",
+          "credit": "René Kieselmann rmk, CC BY-SA 2.0 de"
+        }
+      },
+      {
+        "text": "Která stavba na vrcholu Sněžky je nejstarší?",
+        "options": [
+          "Kaple",
+          "Pošta",
+          "Stanice lanovky"
+        ],
+        "correct": 0,
+        "note": "Kaple svatého Vavřince tam stojí přes 340 let. A představ si, že z ní na 40 let udělali hospodu a noclehárnu pro turisty! Několikrát do ní uhodil blesk, ale vždycky ji opravili. Je vysoká 14 metrů, asi jako čtyřpatrový dům, a stojí už v Polsku.",
+        "image": {
+          "src": "images/kaple-snezka.jpg",
+          "alt": "Kaple svatého Vavřince na Sněžce, celá obalená námrazou",
+          "credit": "Piotrekok 1602, CC BY-SA 3.0 pl"
+        }
+      },
+      {
+        "text": "Kolik let už existuje Luční bouda?",
+        "type": "number",
+        "answer": 400,
+        "unit": "let",
+        "note": "Našel se tam kámen s letopočtem 1623. To je, jako kdyby za sebou žilo pět prababiček a každé bylo 80 let! Bouda v roce 1938 vyhořela a postavili ji znovu.",
+        "image": {
+          "src": "images/lucni-bouda.jpg",
+          "alt": "Dnešní Luční bouda",
+          "credit": "Stanislav Dusík, CC BY-SA 4.0"
+        }
+      }
+    ]
   },
   {
     "id": "historie",
@@ -298,6 +411,30 @@ window.DEFAULT_SECTIONS = [
           "src": "images/pancavsky-vodopad.jpg",
           "alt": "Pančavský vodopád",
           "credit": "Keana, CC BY-SA 3.0"
+        }
+      },
+      {
+        "text": "Kolik Eiffelovek musíš postavit na sebe, aby byly vyšší než Sněžka?",
+        "type": "number",
+        "answer": 5,
+        "unit": "Eiffelovek",
+        "note": "Sněžka měří 1603 metrů a Eiffelovka 330. Čtyři Eiffelovky nestačí, ta pátá už Sněžku o kousek přeroste. Výška hor se počítá od hladiny moře, takže i Eiffelovky bys musel začít stavět u moře.",
+        "image": {
+          "src": "images/snezka-eiffelovky.svg",
+          "alt": "Sněžka a pět Eiffelovek vedle sebe",
+          "credit": ""
+        }
+      },
+      {
+        "text": "Nosiči nosí na Sněžku náklad na zádech. Kolik kilo vynesl rekordman v roce 2019?",
+        "type": "number",
+        "answer": 170,
+        "unit": "kg",
+        "note": "To je, jako kdyby na zádech nesl dva dospělé táty! Nesl hlavně lahve s vodou pro bufet na vrcholu. Trvalo mu to přes čtyři hodiny, asi jako celé dopoledne ve škole.",
+        "image": {
+          "src": "images/nosic.jpg",
+          "alt": "Horský nosič v Tatrách",
+          "credit": "Eva pet, CC BY-SA 4.0"
         }
       }
     ]

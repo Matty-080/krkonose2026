@@ -436,10 +436,15 @@ textarea:focus, input[type="text"]:focus, input[type="password"]:focus { box-sha
 .note-label { position: absolute; top: -13px; left: 14px; padding: 0 8px; background: var(--blue); color: var(--yellow); font-size: 21px; text-transform: uppercase; }
 .note-card p { margin: 0; font-size: 22px; line-height: 1.15; }
 
+.photo img { display: block; width: 100%; border: 3px solid var(--white); background: var(--black); }
 .answer-photo { margin: 0 0 12px; }
-.answer-photo img { display: block; width: 100%; max-height: 60dvh; object-fit: cover; border: 3px solid var(--white); background: var(--black); }
-.answer-photo figcaption { margin-top: 6px; color: var(--bright-cyan); font-size: 20px; line-height: 1.1; }
-.answer-photo small { display: block; margin-top: 2px; color: var(--gray); font-size: 16px; }
+.answer-photo img { max-height: 60dvh; object-fit: cover; }
+.question-card:has(.question-photo) { flex-direction: column; align-items: stretch; }
+.question-photo { margin: 12px 0 0; }
+.question-photo img { max-height: 30dvh; object-fit: contain; }
+.question-photo figcaption { display: none; }
+.photo figcaption { margin-top: 6px; color: var(--bright-cyan); font-size: 20px; line-height: 1.1; }
+.photo small { display: block; margin-top: 2px; color: var(--gray); font-size: 16px; }
 
 .result-row {
   display: grid;
