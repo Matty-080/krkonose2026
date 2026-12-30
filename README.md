@@ -21,6 +21,7 @@ Témata: Příroda, Zvířata, Hory a boudy, Historie, Rekordy, Krakonošovy poh
 Otázky jsou v `questions-default.js`:
 - A/B/C: `{ "text": "…", "options": ["A", "B", "C"], "correct": 0, "note": "…", "image": { … } }` (`correct` je index 0–2)
 - Tip čísla: `{ "text": "…", "type": "number", "answer": 148, "unit": "metrů", "note": "…", "image": { … } }` (u jednotky `rok` se číslo píše bez mezery)
+- Číslo ve vysvětlení vždy přirovnej k něčemu, co děti znají (patro domu, školní rok, rychlost auta).
 - Obrázek: `{ "src": "images/….jpg", "alt": "popisek", "credit": "autor, licence" }`. Ukáže se po odhalení odpovědi spolu s vysvětlením.
 
 Aplikace vždy bere aktuální otázky z webu. Když téma upravíš ve **Správě otázek**, platí úprava jen v daném zařízení a má přednost před webem, dokud u tématu nezmáčkneš **Výchozí**. Přenos mezi zařízeními řeší Export a Import.

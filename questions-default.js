@@ -57,7 +57,7 @@ window.DEFAULT_SECTIONS = [
           "Házeli do něj popadané listí"
         ],
         "correct": 0,
-        "note": "Nad vodopádem byla nádržka se stavidlem. Turisté zaplatili, obsluha pustila vodu a vodopád zahučel. Skončilo to až v 50. letech 20. století.",
+        "note": "Nad vodopádem byla nádržka se stavidlem. Turisté zaplatili, obsluha pustila vodu a vodopád zahučel. Skončilo to asi před 70 lety, kdy byli prarodiče ještě malí.",
         "image": {
           "src": "images/labsky-vodopad.jpg",
           "alt": "Labský vodopád a stará Labská bouda v roce 1921",
@@ -114,7 +114,7 @@ window.DEFAULT_SECTIONS = [
         "type": "number",
         "answer": 180,
         "unit": "dní",
-        "note": "Je to asi půl roku! Sníh tam obvykle vydrží mnohem déle než dole v údolí.",
+        "note": "To je půl roku! Jako kdyby sníh napadl první školní den v září a roztál až na konci února.",
         "image": {
           "src": "images/snezka-zima.jpg",
           "alt": "Zima pod Sněžkou",
@@ -151,7 +151,7 @@ window.DEFAULT_SECTIONS = [
         "type": "number",
         "answer": 148,
         "unit": "metrů",
-        "note": "Voda padá po skalních stupních z Pančavské louky až na dno Labského dolu. Nejvíc jí je na jaře, když taje sníh.",
+        "note": "To je, jako kdybys bydlel asi v 50. patře! Nebo jako čtyři dvanáctipatrové paneláky postavené na sobě. Nejvíc vody tu padá na jaře, když taje sníh.",
         "image": {
           "src": "images/pancavsky-vodopad.jpg",
           "alt": "Pančavský vodopád",
