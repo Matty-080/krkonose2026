@@ -16,7 +16,7 @@ Možnosti A/B/C se při každé hře přeházejí. Pořadí, ve kterém hráči 
 - Tipovací otázka: nejblíž 3 body, druhý 2, třetí 1, ostatní nic. U méně než čtyř hráčů se žebříček zkrátí tak, aby poslední neměl nic. Stejně vzdálené tipy dostanou stejně bodů.
 
 ## Otázky
-Témata: Příroda, Zvířata, Hory a boudy, Historie, Rekordy, Krakonošovy pohádky. V každém má být aspoň pět otázek, z toho jedna tipovací.
+Témata: Příroda, Zvířata, Hory a boudy, Historie, Rekordy, Krakonošovy pohádky. V každém má být aspoň pět otázek, z toho aspoň jedna tipovací.
 
 Otázky jsou v `questions-default.js`:
 - A/B/C: `{ "text": "…", "options": ["A", "B", "C"], "correct": 0, "note": "…", "image": { … } }` (`correct` je index 0–2)
@@ -42,6 +42,16 @@ Zmenšené snímky z Wikimedia Commons. Web je veřejný, proto přidávej jen f
 | `horec.jpg` | Robert Kropf, TheRunnerUp | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2021-08-21_Br%C3%BCndlweg_Schwalbenwurz-Enzian4.jpg) |
 | `snezka-zima.jpg` | Pudelek | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%C5%9Anie%C5%BCka_(Sn%C4%9B%C5%BEka,_Schneekoppe)_in_winter_2020,_Karkonosze_mountains_03.jpg) |
 | `pancavsky-vodopad.jpg` | Keana | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pan%C4%8Davsk%C3%BD_vodop%C3%A1d_na_Zlat%C3%A9m_n%C3%A1vr%C5%A1%C3%AD.JPG) |
+| `jelen.jpg` | Heather Smithers | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bellowing_red_deer_stag_during_rut_in_Bushy_Park_(30185347447).jpg) |
+| `krivka.jpg` | Mike Pennington | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Common_Crossbill_(Loxia_curvirostra),_Baltasound_-_geograph.org.uk_-_3812969.jpg) |
+| `jezek.jpg` | Charlie From Bristol | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Approaching_Hedgehog.jpg) |
+| `tetrivek.jpg` | Carlo Maria Pensa | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:037-Gallo1.jpg) |
+| `vlk.jpg` | Jukka Lämsä | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_lone_wolf_with_ravens_and_crows_in_4K_HDR._08_(cropped).png) |
+| `jezevec.jpg` | Mike Pennington | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Badger_(Meles_meles),_Strathglass_-_geograph.org.uk_-_2900197.jpg) |
+| `zmije.jpg` | Benny Trapp | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Benny_Trapp_Vipera_berus.jpg) |
+| `kukacka.jpg` | Sonja.Braue | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Junger_Kuckuck_und_Teichrohrs%C3%A4nger.jpg) |
+| `jeleni-zima.jpg` | Giles Laurent | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:051_Red_deer_during_mating_season_in_Riederalp_Photo_by_Giles_Laurent.jpg) |
+| `paroh.jpg` | Stagiairemarketingsaintecroix | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_cerfs.jpg) |
 
 ## Nasazení
 GitHub Pages z větve `main`, složka `/ (root)`. Při každém nasazení zvyš hodnotu `?v=…` v `index.html`, aby si telefon stáhl čerstvé soubory.
