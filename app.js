@@ -1,4 +1,4 @@
-const STORAGE_KEYS = { sections: 'tdkrk.sections.v1', game: 'tdkrk.game.v1', seenDefaults: 'tdkrk.seenDefaults.v1', appliedRetirements: 'tdkrk.appliedRetirements.v1', unlocked: 'tdkrk.unlocked' };
+const STORAGE_KEYS = { editedQuestions: 'tdkrk.editedQuestions.v1', game: 'tdkrk.game.v2', unlocked: 'tdkrk.unlocked' };
 const PASSWORD_SHA256 = '8c43a464a58ee84b36a32ad609fc6901c0b9fe022ddbba99daaf8ad1ccb09b66';
 const OPTION_LETTERS = ['A', 'B', 'C'];
 const HERO_SCENE = {
@@ -130,7 +130,7 @@ const SECTION_ART = {
       '  bbbbb   ',
     ],
   },
-  mesta: {
+  pohadky: {
     art: [
       String.raw`     +          `,
       String.raw`    /*\         `,
@@ -228,6 +228,11 @@ function parseNumber(text) {
   return normalized !== '' && Number.isFinite(Number(normalized)) ? Number(normalized) : null;
 }
 
+function normalizeImage(raw) {
+  if (!raw?.src) return null;
+  return { src: String(raw.src), alt: String(raw.alt || ''), credit: String(raw.credit || '') };
+}
+
 function normalizeQuestion(raw) {
   const isNumber = raw.type === 'number';
   return {
@@ -239,6 +244,7 @@ function normalizeQuestion(raw) {
     answer: isNumber ? parseNumber(raw.answer) : null,
     unit: isNumber ? String(raw.unit || '').trim() : '',
     note: String(raw.note || '').trim(),
+    image: normalizeImage(raw.image),
   };
 }
 
@@ -250,82 +256,35 @@ function normalizeSection(raw) {
     id: raw.id,
     name: String(raw.name || raw.id),
     description: String(raw.description || ''),
-    questions: (raw.questions || []).map(normalizeQuestion),
+    questions: (raw.questions || []).map((question, index) => normalizeQuestion({ id: `${raw.id}-${index}`, ...question })),
   };
 }
 
-const questionKey = (question) => question.text.trim().toLowerCase();
 const defaultSections = () => (window.DEFAULT_SECTIONS || []).map(normalizeSection);
-
-const seenDefaults = {
-  load: () => new Set(storage.load(STORAGE_KEYS.seenDefaults, [])),
-  saveAllCurrent: () => {
-    const keys = defaultSections().flatMap((section) => section.questions.map(questionKey));
-    storage.save(STORAGE_KEYS.seenDefaults, keys);
-  },
-};
-
-function mergeWithDefaults(storedSections) {
-  const seenKeys = seenDefaults.load();
-  return defaultSections().map((defaultSection) => {
-    const stored = storedSections.find((section) => section.id === defaultSection.id);
-    if (!stored) return defaultSection;
-    const knownKeys = new Set([...seenKeys, ...stored.questions.map(questionKey)]);
-    const newQuestions = defaultSection.questions.filter((question) => !knownKeys.has(questionKey(question)));
-    return { ...defaultSection, questions: [...stored.questions, ...newQuestions] };
-  });
-}
-
 const countQuestions = (sections) => sections.reduce((sum, section) => sum + section.questions.length, 0);
 
-const appliedRetirements = {
-  load: () => new Set(storage.load(STORAGE_KEYS.appliedRetirements, [])),
-  save: (prefixes) => storage.save(STORAGE_KEYS.appliedRetirements, [...prefixes]),
+const editedQuestions = {
+  load: () => storage.load(STORAGE_KEYS.editedQuestions, {}),
+  save: (sectionId, questions) => storage.save(STORAGE_KEYS.editedQuestions, { ...editedQuestions.load(), [sectionId]: questions }),
+  discard(sectionId) {
+    const { [sectionId]: _discarded, ...remaining } = this.load();
+    storage.save(STORAGE_KEYS.editedQuestions, remaining);
+  },
 };
-
-function removeRetiredQuestions(sections) {
-  const applied = appliedRetirements.load();
-  const pending = (window.RETIRED_QUESTION_PREFIXES || []).filter((prefix) => !applied.has(prefix));
-  if (!pending.length) return;
-  const isRetired = (question) => pending.some((prefix) => question.text.startsWith(prefix));
-  sections.forEach((section) => { section.questions = section.questions.filter((question) => !isRetired(question)); });
-  appliedRetirements.save([...applied, ...pending]);
-}
 
 const sectionStore = {
   all() {
-    const stored = storage.load(STORAGE_KEYS.sections, null);
-    if (stored) return stored;
-    const defaults = defaultSections();
-    this.saveAll(defaults);
-    seenDefaults.saveAllCurrent();
-    return defaults;
-  },
-  saveAll(sections) {
-    storage.save(STORAGE_KEYS.sections, sections);
-  },
-  syncWithDefaults() {
-    const sections = this.all();
-    removeRetiredQuestions(sections);
-    const merged = mergeWithDefaults(sections);
-    this.saveAll(merged);
-    seenDefaults.saveAllCurrent();
-    return countQuestions(merged) - countQuestions(sections);
+    const edited = editedQuestions.load();
+    return defaultSections().map((section) => ({ ...section, questions: edited[section.id] ?? section.questions, isEdited: section.id in edited }));
   },
   find(sectionId) {
     const sections = this.all();
     return sections.find((section) => section.id === sectionId) ?? sections[0];
   },
   changeQuestions(sectionId, change) {
-    const sections = this.all();
-    const section = sections.find((candidate) => candidate.id === sectionId);
-    section.questions = change(section.questions);
-    this.saveAll(sections);
+    editedQuestions.save(sectionId, change(this.find(sectionId).questions));
   },
-  resetToDefaults(sectionId) {
-    const original = defaultSections().find((section) => section.id === sectionId);
-    if (original) this.changeQuestions(sectionId, () => original.questions);
-  },
+  resetToDefaults: (sectionId) => editedQuestions.discard(sectionId),
 };
 
 const questionStore = {
@@ -673,7 +632,7 @@ function adminSectionCardHtml(section) {
   return `
     <a class="section-card section-card-link" href="${adminSectionHash(section.id)}">
       <span class="section-card-title">${escapeHtml(section.name)} · ${sectionSizeLabel(section)}</span>
-      <span class="muted">${escapeHtml(section.description)}</span>
+      <span class="muted">${section.isEdited ? 'Upraveno v tomto zařízení' : escapeHtml(section.description)}</span>
     </a>`;
 }
 
@@ -707,7 +666,7 @@ function renderAdmin(sectionId) {
       ${bonusSection}
       <div class="card tools">
         <h2 class="card-title">Záloha a přenos</h2>
-        <p class="muted">Otázky se ukládají v tomto prohlížeči. Export, import i výchozí sada se týkají jen tématu „${escapeHtml(section.name)}“.</p>
+        <p class="muted">Úpravy platí jen v tomto prohlížeči a mají přednost před otázkami z webu. K těm se vrátíš tlačítkem Výchozí. Export, import i výchozí sada se týkají jen tématu „${escapeHtml(section.name)}“.</p>
         <div class="tool-buttons">
           <button class="btn btn-ghost" data-action="export-questions"><kbd>F2</kbd> Export</button>
           <label class="btn btn-ghost"><kbd>F3</kbd> Import<input type="file" accept="application/json,.json" data-input="import-questions" hidden></label>
@@ -1055,6 +1014,24 @@ function numberRevealHtml(question) {
       </details>`;
 }
 
+function imageHtml({ src, alt, credit }) {
+  return `
+      <figure class="answer-photo">
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">
+        <figcaption>${escapeHtml(alt)}${credit ? `<small>Foto: ${escapeHtml(credit)}</small>` : ''}</figcaption>
+      </figure>`;
+}
+
+function explanationHtml({ note, image }) {
+  if (!note && !image) return '';
+  return `
+      <article class="note-card">
+        <span class="note-label">Zajímavost</span>
+        ${image ? imageHtml(image) : ''}
+        ${note ? `<p>${multiline(note)}</p>` : ''}
+      </article>`;
+}
+
 function renderRevealPhase(game) {
   const question = currentQuestion(game);
   const isBonus = isNumberQuestion(question);
@@ -1065,7 +1042,7 @@ function renderRevealPhase(game) {
     ${gameHeader(game)}
     <section class="stack">
       ${isBonus ? numberRevealHtml(question) : choiceRevealHtml(game, question)}
-      ${question.note ? `<article class="note-card"><span class="note-label">Zajímavost</span><p>${multiline(question.note)}</p></article>` : ''}
+      ${explanationHtml(question)}
       <h2 class="section-title">${resultsTitle}</h2>
       <ul class="result-list">${isBonus ? numberResultRowsHtml(game, question) : choiceResultRowsHtml(game)}</ul>
       <div class="actionbar actionbar-split">
@@ -1191,6 +1168,7 @@ function saveQuestionForm(form) {
     answer: data.get('answer'),
     unit: data.get('unit'),
     note: data.get('note'),
+    image: questionStore.find(form.dataset.section, form.dataset.id)?.image,
   });
   if (!isCompleteQuestion(question)) {
     return showToast(isNumberQuestion(question) ? 'Vyplň otázku i správné číslo' : 'Vyplň otázku i všechny tři možnosti');
@@ -1202,7 +1180,7 @@ function saveQuestionForm(form) {
 
 function exportQuestions() {
   const section = sectionStore.find(adminSectionId);
-  const payload = section.questions.map(({ text, type, options, correct, answer, unit, note }) => ({ text, type, options, correct, answer, unit, note }));
+  const payload = section.questions.map(({ id, ...question }) => question);
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `tour-de-krkonose-${section.id}.json` });
   link.click();
@@ -1227,10 +1205,16 @@ async function importQuestions(input) {
   }
 }
 
+function preloadImages(questions) {
+  questions.filter((question) => question.image).forEach(({ image }) => { new Image().src = image.src; });
+}
+
 function startGame() {
   const names = setupDraft.names.map((name, index) => name.trim() || `Hráč ${index + 1}`);
   if (gameStore.load() && !confirm('Rozehraná hra bude přepsána. Pokračovat?')) return;
-  gameStore.save(createGame(names, playableSections(), setupDraft));
+  const game = createGame(names, playableSections(), setupDraft);
+  gameStore.save(game);
+  preloadImages(game.questions);
   navigate('#/game');
 }
 
@@ -1347,6 +1331,4 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('hashchange', () => render());
 document.getElementById('snowfall').innerHTML = snowfallHtml();
-const addedQuestionCount = sectionStore.syncWithDefaults();
 render();
-if (addedQuestionCount) showToast(`Přibyly nové otázky: ${addedQuestionCount}`);
